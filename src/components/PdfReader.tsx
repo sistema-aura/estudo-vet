@@ -313,7 +313,7 @@ export function PdfReader({ url, materialId }: { url: string; materialId?: strin
         pdfjs.GlobalWorkerOptions.workerSrc = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
         task = pdfjs.getDocument({ url });
         const doc = await task.promise;
-        if (cancelled) { await doc.destroy(); return; }
+        if (cancelled) { await doc.loadingTask.destroy(); return; }
         const lastPage = (() => {
           try { return Number(window.localStorage.getItem(progressKey) || 1); } catch { return 1; }
         })();

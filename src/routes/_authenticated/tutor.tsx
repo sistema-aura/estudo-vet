@@ -67,7 +67,7 @@ function Tutor() {
     setAiError("");
     const asked = question.trim();
     try {
-      const { answer } = await ask({ data: { question: asked, materialId: materialId || undefined, history: history.slice(0, 6).reverse() } });
+      const { answer } = await ask({ data: { question: asked, ...(materialId ? { materialId } : {}), history: history.slice(0, 6).reverse() } });
       if (!answer?.trim()) throw new Error("A IA não devolveu uma resposta. Tenta novamente.");
       setStatus("ready");
       setHistory(prev => [{ q: asked, a: answer }, ...prev]);

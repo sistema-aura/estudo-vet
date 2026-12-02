@@ -27,6 +27,6 @@ export async function extractPdfText(file: File, onProgress?: (p: number) => voi
     onProgress?.(1);
     return pages.join("\n\n");
   } finally {
-    await document.destroy();
+    await document.loadingTask.destroy();
   }
 }
