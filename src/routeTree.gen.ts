@@ -12,7 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthenticatedAnotacoesRouteImport } from './routes/_authenticated/anotacoes'
+import { Route as AuthenticatedAtlasRouteImport } from './routes/_authenticated/atlas'
+import { Route as AuthenticatedBibliotecaRouteImport } from './routes/_authenticated/biblioteca'
 import { Route as AuthenticatedDicionarioRouteImport } from './routes/_authenticated/dicionario'
+import { Route as AuthenticatedEstudoRouteImport } from './routes/_authenticated/estudo'
+import { Route as AuthenticatedExamesRouteImport } from './routes/_authenticated/exames'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedTutorRouteImport } from './routes/_authenticated/tutor'
 import { Route as AuthenticatedMateriaisIndexRouteImport } from './routes/_authenticated/materiais.index'
@@ -32,9 +36,29 @@ const AuthenticatedAnotacoesRoute = AuthenticatedAnotacoesRouteImport.update({
   path: '/anotacoes',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAtlasRoute = AuthenticatedAtlasRouteImport.update({
+  id: '/atlas',
+  path: '/atlas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBibliotecaRoute = AuthenticatedBibliotecaRouteImport.update({
+  id: '/biblioteca',
+  path: '/biblioteca',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedDicionarioRoute = AuthenticatedDicionarioRouteImport.update({
   id: '/dicionario',
   path: '/dicionario',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedEstudoRoute = AuthenticatedEstudoRouteImport.update({
+  id: '/estudo',
+  path: '/estudo',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedExamesRoute = AuthenticatedExamesRouteImport.update({
+  id: '/exames',
+  path: '/exames',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
@@ -63,7 +87,11 @@ const AuthenticatedMateriaisIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/anotacoes': typeof AuthenticatedAnotacoesRoute
+  '/atlas': typeof AuthenticatedAtlasRoute
+  '/biblioteca': typeof AuthenticatedBibliotecaRoute
   '/dicionario': typeof AuthenticatedDicionarioRoute
+  '/estudo': typeof AuthenticatedEstudoRoute
+  '/exames': typeof AuthenticatedExamesRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/tutor': typeof AuthenticatedTutorRoute
   '/materiais/$id': typeof AuthenticatedMateriaisIdRoute
@@ -72,7 +100,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/anotacoes': typeof AuthenticatedAnotacoesRoute
+  '/atlas': typeof AuthenticatedAtlasRoute
+  '/biblioteca': typeof AuthenticatedBibliotecaRoute
   '/dicionario': typeof AuthenticatedDicionarioRoute
+  '/estudo': typeof AuthenticatedEstudoRoute
+  '/exames': typeof AuthenticatedExamesRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/tutor': typeof AuthenticatedTutorRoute
   '/materiais/$id': typeof AuthenticatedMateriaisIdRoute
@@ -83,7 +115,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/_authenticated/anotacoes': typeof AuthenticatedAnotacoesRoute
+  '/_authenticated/atlas': typeof AuthenticatedAtlasRoute
+  '/_authenticated/biblioteca': typeof AuthenticatedBibliotecaRoute
   '/_authenticated/dicionario': typeof AuthenticatedDicionarioRoute
+  '/_authenticated/estudo': typeof AuthenticatedEstudoRoute
+  '/_authenticated/exames': typeof AuthenticatedExamesRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/tutor': typeof AuthenticatedTutorRoute
   '/_authenticated/materiais/$id': typeof AuthenticatedMateriaisIdRoute
@@ -94,7 +130,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/anotacoes'
+    | '/atlas'
+    | '/biblioteca'
     | '/dicionario'
+    | '/estudo'
+    | '/exames'
     | '/painel'
     | '/tutor'
     | '/materiais/$id'
@@ -103,7 +143,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/anotacoes'
+    | '/atlas'
+    | '/biblioteca'
     | '/dicionario'
+    | '/estudo'
+    | '/exames'
     | '/painel'
     | '/tutor'
     | '/materiais/$id'
@@ -113,7 +157,11 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/_authenticated/anotacoes'
+    | '/_authenticated/atlas'
+    | '/_authenticated/biblioteca'
     | '/_authenticated/dicionario'
+    | '/_authenticated/estudo'
+    | '/_authenticated/exames'
     | '/_authenticated/painel'
     | '/_authenticated/tutor'
     | '/_authenticated/materiais/$id'
@@ -148,11 +196,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAnotacoesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/atlas': {
+      id: '/_authenticated/atlas'
+      path: '/atlas'
+      fullPath: '/atlas'
+      preLoaderRoute: typeof AuthenticatedAtlasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/biblioteca': {
+      id: '/_authenticated/biblioteca'
+      path: '/biblioteca'
+      fullPath: '/biblioteca'
+      preLoaderRoute: typeof AuthenticatedBibliotecaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/dicionario': {
       id: '/_authenticated/dicionario'
       path: '/dicionario'
       fullPath: '/dicionario'
       preLoaderRoute: typeof AuthenticatedDicionarioRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/estudo': {
+      id: '/_authenticated/estudo'
+      path: '/estudo'
+      fullPath: '/estudo'
+      preLoaderRoute: typeof AuthenticatedEstudoRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/exames': {
+      id: '/_authenticated/exames'
+      path: '/exames'
+      fullPath: '/exames'
+      preLoaderRoute: typeof AuthenticatedExamesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/painel': {
@@ -188,7 +264,11 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAnotacoesRoute: typeof AuthenticatedAnotacoesRoute
+  AuthenticatedAtlasRoute: typeof AuthenticatedAtlasRoute
+  AuthenticatedBibliotecaRoute: typeof AuthenticatedBibliotecaRoute
   AuthenticatedDicionarioRoute: typeof AuthenticatedDicionarioRoute
+  AuthenticatedEstudoRoute: typeof AuthenticatedEstudoRoute
+  AuthenticatedExamesRoute: typeof AuthenticatedExamesRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
   AuthenticatedTutorRoute: typeof AuthenticatedTutorRoute
   AuthenticatedMateriaisIdRoute: typeof AuthenticatedMateriaisIdRoute
@@ -197,7 +277,11 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAnotacoesRoute: AuthenticatedAnotacoesRoute,
+  AuthenticatedAtlasRoute: AuthenticatedAtlasRoute,
+  AuthenticatedBibliotecaRoute: AuthenticatedBibliotecaRoute,
   AuthenticatedDicionarioRoute: AuthenticatedDicionarioRoute,
+  AuthenticatedEstudoRoute: AuthenticatedEstudoRoute,
+  AuthenticatedExamesRoute: AuthenticatedExamesRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
   AuthenticatedTutorRoute: AuthenticatedTutorRoute,
   AuthenticatedMateriaisIdRoute: AuthenticatedMateriaisIdRoute,
